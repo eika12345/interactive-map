@@ -2,10 +2,6 @@
 
 A lightweight, dependency-free interactive map with filterable listings. Drop in one JS file and one CSS file, point it at an image of your map and a list of places, and you get clickable pins, speech-bubble popups, category filters, a synced and sorted card list, pinch-to-zoom and shareable links.
 
-No frameworks, no build step, no API keys.
-
-![Interactive map demo](screenshot.png)
-
 **[Live demo →](https://eika12345.github.io/interactive-map/)**
 
 The demo has three tabs: a thrift shop locator, a cafe locator, and the same cafes loaded from a JSON file.
