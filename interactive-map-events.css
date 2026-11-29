@@ -18,7 +18,7 @@
 
 body {
   font-family: NeueMontreal-Medium, system-ui, sans-serif;
-  background: var(--page-bg);
+  background: linear-gradient(rgba(0, 0, 0, .05), rgba(0, 0, 0, .05)),  url(bg.jpg) center / cover no-repeat fixed;
   color: var(--head-text);
   margin: 0;
   padding: 80px 20px;
