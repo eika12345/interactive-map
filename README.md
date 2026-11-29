@@ -28,40 +28,6 @@ The demo has three tabs: a thrift shop locator, a cafe locator, and the same caf
 
 ---
 
-## Quick start
-
-```html
-<link rel="stylesheet" href="interactive-map.css" />
-
-<div id="map"></div>
-
-<script src="interactive-map.js"></script>
-<script>
-  InteractiveMap.mount("#map", {
-    map: { image: "map.jpg", width: 1238, height: 701, alt: "Map of the city" },
-    categories: {
-      clothing: { label: "Clothing", color: "#c9558a" },
-      furniture: { label: "Furniture", color: "#7cb518" },
-    },
-    items: [
-      {
-        title: "Retro Rack",
-        category: "clothing",
-        x: 340,
-        y: 270,
-        description: "Curated 70s and 80s pieces.",
-      },
-      { title: "Pine Hollow Home", category: "furniture", x: 560, y: 310 },
-    ],
-    sortByCategory: true,
-  });
-</script>
-```
-
-The map is an image you supply (SVG, PNG or JPG), such as a street map, an illustrated map, a floor plan or a venue layout. It is not a tile map like Google Maps or Leaflet, which is what keeps it small and free of API keys.
-
----
-
 ## Placing pins
 
 Pin positions are `x` and `y` in the image's own pixel coordinates, measured against `map.width` and `map.height`.
@@ -95,23 +61,6 @@ A loading message shows while it fetches, and an error message if it fails.
 > **Note:** browsers block `fetch` on pages opened straight from disk (`file://`). To test JSON loading locally, serve the folder, for example with `python3 -m http.server`. It works normally on GitHub Pages or any web host.
 
 ---
-
-## Options
-
-| Option           | Type                 | Description                                                                                                                                  |
-| ---------------- | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `map`            | object, **required** | `{ image, width, height, alt }`                                                                                                              |
-| `categories`     | object, **required** | `{ key: { label, color } }`                                                                                                                  |
-| `items`          | array or string      | Array of items, or a URL to a JSON file                                                                                                      |
-| `fields`         | array                | Extra item fields to show on cards and popups: `[{ key, label, suffix }]`                                                                    |
-| `stats`          | array                | Stats bar entries: `[{ type, field, label, suffix }]`. `type` is `'count'` (default), `'sum'` or `'max'`                                     |
-| `sortByCategory` | boolean              | Group the card list by category, in the order the categories are defined. Items keep their original order within each group. Default `false` |
-| `theme`          | object               | `{ accent, bg, ink, panel, line, font }`                                                                                                     |
-| `labels`         | object               | Override any UI text (see below)                                                                                                             |
-| `zoom`           | `false` or object    | `false` turns off zoom and pan. `{ max: 6 }` sets the max zoom (default 4)                                                                   |
-| `urlState`       | `true` or object     | Save filters and the open pin in the URL. Use `{ key: 'venues' }` for several maps on one page                                               |
-| `edit`           | boolean              | Force edit mode on or off (default: on when the URL has `?edit`)                                                                             |
-| `onSelect`       | function             | Called with the array of items when a pin opens                                                                                              |
 
 ### Example with fields and stats
 
