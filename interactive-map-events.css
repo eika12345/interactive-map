@@ -87,11 +87,36 @@ body {
 
 .im-empty { color: var(--head-text); }
 
+.im-card { flex-shrink: 0; }
+
 @media (max-width: 768px) {
   body { padding: 50px 15px; }
   .wrap h1 { font-size: 2rem; }
   .im-stats, .im-bar { padding: 1.2rem 1.5rem; }
   .im-body { padding: 1.2rem 1.4rem; }
+}
+
+.im-pop { --ax: 50%; --ay: 50%; }
+.im-pop::after {
+  content: ""; position: absolute; width: 14px; height: 14px;
+  background: var(--im-bg); border: 1px solid var(--im-line);
+  transform: rotate(45deg);
+}
+/* popup sits below the pin: arrow on top edge, pointing up */
+.im-pop[data-side="below"]::after {
+  top: -8px; left: var(--ax); margin-left: -7px; border-right: 0; border-bottom: 0;
+}
+/* popup sits above the pin: arrow on bottom edge, pointing down */
+.im-pop[data-side="above"]::after {
+  bottom: -8px; left: var(--ax); margin-left: -7px; border-left: 0; border-top: 0;
+}
+/* popup sits right of the pin: arrow on left edge, pointing left */
+.im-pop[data-side="right"]::after {
+  left: -8px; top: var(--ay); margin-top: -7px; border-top: 0; border-right: 0;
+}
+/* popup sits left of the pin: arrow on right edge, pointing right */
+.im-pop[data-side="left"]::after {
+  right: -8px; top: var(--ay); margin-top: -7px; border-bottom: 0; border-left: 0;
 }
 
 

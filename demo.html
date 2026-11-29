@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Interactive map with filterable listings</title>
+<title>Interactive Map | EP.</title>
 <link rel="stylesheet" href="interactive-map.css">
 <link rel="stylesheet" href="interactive-map-events.css">
+<link rel="icon" type="image/png" href="logo%20black.png">
 </head>
 <body>
 <div class="wrap">
@@ -15,7 +16,7 @@
 
 
   <div class="tabs" role="group" aria-label="Demo dataset">
-    <button data-demo="trails" aria-pressed="true">Trail log</button>
+    <button data-demo="thrift" aria-pressed="true">Thrift shops</button>
     <button data-demo="cafes" aria-pressed="false">Cafe locator</button>
     <button data-demo="cafesJson" aria-pressed="false">Cafes (from JSON file)</button>
   </div>
@@ -25,34 +26,35 @@
 <script src="interactive-map.js"></script>
 <script>
 
-  var MAP = { image: 'mapcity.png', width: 1238, height: 701, alt: 'Aerial view of the city' };
+  var MAP = { image: 'map.jpg', width: 1238, height: 701, alt: 'Aerial view of the city' };
 
   var DEMOS = {
-    trails: {
+    thrift: {
       map: MAP,
       categories: {
-        easy:   { label: 'Easy',   color: '#7cb518' },
-        medium: { label: 'Medium', color: '#e0a800' },
-        hard:   { label: 'Hard',   color: '#d64545' }
+        clothing:  { label: 'Clothing',  color: '#c9558a' },
+        furniture: { label: 'Furniture', color: '#7cb518' },
+        general:   { label: 'General',   color: '#5b93c9' }
       },
       fields: [
-        { key: 'km', suffix: ' km' },
-        { key: 'elevation', suffix: ' m gain' },
-        { key: 'hours', suffix: ' h' }
+        { key: 'hours' },
+        { key: 'rating', suffix: ' / 5' },
+        { key: 'price' }
       ],
       stats: [
-        { label: 'Hikes', type: 'count' },
-        { label: 'Distance', type: 'sum', field: 'km', suffix: ' km' },
-        { label: 'Time walked', type: 'sum', field: 'hours', suffix: ' h' },
-        { label: 'Longest', type: 'max', field: 'km', suffix: ' km' }
+        { label: 'Shops', type: 'count' },
+        { label: 'Top rating', type: 'max', field: 'rating', suffix: ' / 5' }
       ],
+      labels: { filters: 'Filter by type', show: 'Find on map', read: 'See details', places: 'shops' },
       items: [
-        { title: 'Ridge Loop', category: 'easy', x: 220, y: 300, km: 6, elevation: 210, hours: 2, description: 'Gentle climb with a wide view over the valley.' },
-        { title: 'Twin Peaks', category: 'hard', x: 340, y: 270, km: 11, elevation: 880, hours: 5.5, description: 'Steep scramble to the top. Start early.' },
-        { title: 'Lake Shore Path', category: 'easy', x: 860, y: 360, km: 4.5, elevation: 40, hours: 1.2, description: 'Flat walk around the lake.' },
-        { title: 'Pine Hollow', category: 'medium', x: 560, y: 310, km: 8, elevation: 430, hours: 3, description: 'Shaded forest trail.' },
-        { title: 'Pine Hollow (summit spur)', category: 'hard', x: 560, y: 310, km: 3, elevation: 300, hours: 1.5, description: 'Same trailhead, much steeper. Shares a pin with the entry above.' },
-        { title: 'Dune Walk', category: 'medium', x: 1000, y: 590, km: 9.5, elevation: 120, hours: 3.4, description: 'Long and sandy but flat.' }
+        { title: 'Second Chance Closet', category: 'clothing', x: 220, y: 300, hours: '10-18', rating: 4.6, price: '$', description: 'Vintage denim, jackets and band tees sorted by decade.' },
+        { title: 'Retro Rack', category: 'clothing', x: 340, y: 270, hours: '11-19', rating: 4.8, price: '$$', description: 'Curated 70s and 80s pieces, with a small accessories wall.' },
+        { title: 'Lakeside Thrift', category: 'general', x: 860, y: 360, hours: '9-17', rating: 4.1, price: '$', description: 'Big, cheerful shop with books, kitchenware and toys.' },
+        { title: 'Pine Hollow Home', category: 'furniture', x: 560, y: 310, hours: '10-17', rating: 4.4, price: '$$', description: 'Solid wood tables, chairs and lamps at fair prices.' },
+        { title: 'Pine Hollow Records', category: 'general', x: 560, y: 310, hours: '12-18', rating: 4.7, price: '$', description: 'Vinyl and cassettes in the back of the same building. Shares a pin with another entry.' },
+        { title: 'Dune Market', category: 'general', x: 1000, y: 590, hours: '8-15', rating: 4.3, price: '$', description: 'Weekend indoor market with dozens of small thrift stalls.' },
+        { title: 'Eikas Den', category: 'clothing', x: 900, y: 550, hours: '8-15', rating: 4.9, price: '$', description: 'The best place to shop for cool vintage clothing.' },
+        { title: 'Eikas Corner', category: 'general', x: 500, y: 550, hours: '9-19', rating: 4.9, price: '$', description: 'The second best place to shop for generic items' }
       ]
     },
     cafes: {
@@ -69,7 +71,7 @@
       ],
       labels: { filters: 'Filter by type', show: 'Find on map', read: 'See details', places: 'locations' },
       items: [
-        { title: 'Morning Light', category: 'cafe', x: 300, y: 560, hours: '7-17', rating: 4.7, description: 'Corner cafe with a sunny terrace.' },
+        { title: 'Morning Light', category: 'cafe', x: 300, y: 160, hours: '7-17', rating: 4.7, description: 'Corner cafe with a sunny terrace.' },
         { title: 'Crumb & Co', category: 'bakery', x: 520, y: 560, hours: '6-14', rating: 4.5, description: 'Sourdough and pastries, baked on site.' },
         { title: 'Old Mill Roasters', category: 'roast', x: 760, y: 470, hours: '8-18', rating: 4.9, description: 'Small-batch beans, tasting flights on Fridays.' },
         { title: 'Harbor Espresso', category: 'cafe', x: 900, y: 640, hours: '7-20', rating: 4.2, description: 'Quick coffee near the water.' }
@@ -79,7 +81,7 @@
 
   DEMOS.cafesJson = Object.assign({}, DEMOS.cafes, { items: 'cafes.json' });
 
-  Object.keys(DEMOS).forEach(function (k) { DEMOS[k].urlState = true; });
+Object.keys(DEMOS).forEach(function (k) { DEMOS[k].urlState = true; DEMOS[k].sortByCategory = true; });  
 
   /* the active tab is kept in the hash too (#demo=cafes), next to the map's own params */
   function setTab(name) {
@@ -89,17 +91,28 @@
     history.replaceState(null, '', location.pathname + location.search + '#' + p.toString().replace(/%2C/gi, ','));
   }
   var start = new URLSearchParams(location.hash.slice(1)).get('demo');
-  if (!DEMOS[start]) { start = 'trails'; }
-  document.querySelectorAll('.tabs button').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.demo === start); });
-  var current = InteractiveMap.mount('#map', DEMOS[start]);
-  document.querySelector('.tabs').addEventListener('click', function (e) {
-    var b = e.target.closest('[data-demo]');
-    if (!b) return;
-    current.destroy();
-    setTab(b.dataset.demo);
-    current = InteractiveMap.mount('#map', DEMOS[b.dataset.demo]);
-    document.querySelectorAll('.tabs button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
-  });
+if (!DEMOS[start]) { start = 'thrift'; }
+document.querySelectorAll('.tabs button').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.demo === start); });
+var current = InteractiveMap.mount('#map', DEMOS[start]);
+
+document.querySelector('.tabs').addEventListener('click', function (e) {
+  var b = e.target.closest('[data-demo]');
+  if (!b) return;
+
+  var box = document.getElementById('map');
+  var h = box.offsetHeight, y = window.scrollY;   // measure before anything is torn down
+
+  current.destroy();
+  setTab(b.dataset.demo);
+  current = InteractiveMap.mount('#map', DEMOS[b.dataset.demo]);
+  document.querySelectorAll('.tabs button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+
+  box.style.minHeight = h + 'px';   // set AFTER mount, because destroy() clears inline styles
+  window.scrollTo(0, y);
+  current.ready.then(function () { box.style.minHeight = ''; });
+});
+
+  
 </script>
 </body>
 </html>

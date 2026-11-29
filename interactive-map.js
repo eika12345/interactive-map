@@ -183,6 +183,11 @@
 
   P.renderList = function () {
     var self = this, v = this.vis();
+if (this.cfg.sortByCategory) {
+  var order = Object.keys(this.cats);
+  var rank = function (i) { var n = order.indexOf(i.category); return n < 0 ? order.length : n; };
+  v = v.slice().sort(function (a, b) { return rank(a) - rank(b) || a._i - b._i; });
+}
     if (this.msg) {
       this.q('.im-list').innerHTML = '<li class="im-empty" role="status">' + esc(this.msg) + '</li>';
       return;
@@ -232,10 +237,15 @@
     var m = this.mapEl.getBoundingClientRect(), r = pin.getBoundingClientRect();
     var w = this.pop.offsetWidth, h = this.pop.offsetHeight;
     var cx = r.left + r.width / 2 - m.left;
-    var top = r.top - m.top - h - 8;
-    if (top < 4) top = r.bottom - m.top + 8;
-    this.pop.style.left = Math.max(4, Math.min(m.width - w - 4, cx - w / 2)) + 'px';
+    var GAP = 12;   // room for the speech-bubble arrow between the pin and the popup
+    var top = r.top - m.top - h - GAP, side = 'above';   // popup above the pin: arrow on its bottom edge
+    if (top < 4) { top = r.bottom - m.top + GAP; side = 'below'; }   // no room: popup below, arrow on its top edge
+    var left = Math.max(4, Math.min(m.width - w - 4, cx - w / 2));
+    this.pop.style.left = left + 'px';
     this.pop.style.top = top + 'px';
+    /* aim the arrow at the pin's centre, kept clear of the rounded corners */
+    this.pop.dataset.side = side;
+    this.pop.style.setProperty('--ax', clamp(cx - left, 18, w - 18) + 'px');
   };
 
   P.closePop = function (refocus) {
